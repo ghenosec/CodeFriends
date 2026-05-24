@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: codefriends-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build -w @codefriends/api && npm run prisma:generate -w @codefriends/api
+    startCommand: npm run start:prod -w @codefriends/api
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: FRONTEND_EXTENSION_CALLBACK_URL
+        sync: false
+      - key: API_URL
+        sync: false
