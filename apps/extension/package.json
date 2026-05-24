@@ -1,0 +1,87 @@
+{
+  "name": "codefriends",
+  "displayName": "CodeFriends",
+  "description": "CodeFriends conecta desenvolvedores em tempo real dentro do VS Code com presença privada e segura.",
+  "version": "0.1.0",
+  "publisher": "codefriends",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onUri",
+    "onView:codefriends.friendsView",
+    "onCommand:codefriends.login",
+    "onCommand:codefriends.openFriendsPanel",
+    "onCommand:codefriends.addFriend",
+    "onCommand:codefriends.setStatus"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codefriends.login",
+        "title": "CodeFriends: Login with GitHub"
+      },
+      {
+        "command": "codefriends.openFriendsPanel",
+        "title": "CodeFriends: Open Friends Panel"
+      },
+      {
+        "command": "codefriends.addFriend",
+        "title": "CodeFriends: Add Friend"
+      },
+      {
+        "command": "codefriends.setStatus",
+        "title": "CodeFriends: Set Status"
+      }
+    ],
+    "configuration": {
+      "title": "CodeFriends",
+      "properties": {
+        "codefriends.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "URL base da API CodeFriends."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codefriends",
+          "title": "CodeFriends",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codefriends": [
+        {
+          "id": "codefriends.friendsView",
+          "name": "Friends"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "rimraf dist && npm run build -w @codefriends/shared && tsc -p ./ --noEmit && esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js --sourcemap",
+    "watch": "npm run build -w @codefriends/shared && esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js --sourcemap --watch",
+    "package": "npm run compile && vsce package --no-dependencies --allow-missing-repository --skip-license",
+    "clean": "rimraf dist"
+  },
+  "devDependencies": {
+    "@codefriends/shared": "0.1.0",
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.2",
+    "rimraf": "^6.0.1",
+    "socket.io-client": "^4.8.1",
+    "typescript": "^5.6.3"
+  }
+}
