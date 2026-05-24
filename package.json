@@ -1,0 +1,21 @@
+{
+  "name": "codefriends-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CodeFriends monorepo for a VS Code social presence extension.",
+  "workspaces": [
+    "apps/api",
+    "apps/extension",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev": "npm run start:dev -w @codefriends/api",
+    "build": "npm run build -w @codefriends/shared && npm run build -w @codefriends/api && npm run compile -w codefriends",
+    "test": "npm run test -w @codefriends/shared",
+    "clean": "npm run clean -ws --if-present"
+  },
+  "engines": {
+    "node": ">=20.11.0",
+    "npm": ">=10.0.0"
+  }
+}
