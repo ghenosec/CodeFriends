@@ -1,7 +1,7 @@
 {
   "name": "codefriends",
   "displayName": "CodeFriends",
-  "description": "CodeFriends conecta desenvolvedores em tempo real dentro do VS Code com presença privada e segura.",
+  "description": "CodeFriends conecta amigos devs em tempo real dentro do VS Code com presença privada e segura.",
   "version": "0.1.0",
   "publisher": "codefriends",
   "private": true,
