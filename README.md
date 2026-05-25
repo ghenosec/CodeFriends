@@ -1,6 +1,6 @@
 # CodeFriends
 
-CodeFriends e uma extensão para VS Code que conecta seus amigos desenvolvedores em tempo real, permitindo visualizar quando estão online, offline e suas atividades de programação de forma segura e privada.
+CodeFriends é uma extensão para VS Code que conecta seus amigos desenvolvedores em tempo real, permitindo visualizar quando estão online, offline e suas atividades de programação de forma segura e privada.
 
 ## Stack
 
@@ -28,4 +28,4 @@ codefriends/
 ```
 
 
-O MVP inclui autenticacao GitHub, perfis, solicitacoes de amizade, lista de amigos, status online/offline/idle/coding/debugging/away, presenca em tempo real via Socket.IO, Webview lateral e protecoes de privacidade para dados locais sensiveis.
+O MVP inclui autenticação GitHub, perfis, solicitações de amizade, lista de amigos, status online/offline/idle/coding/debugging/away, presença em tempo real via Socket.IO, Webview lateral e proteções de privacidade para dados locais sensiveis.
